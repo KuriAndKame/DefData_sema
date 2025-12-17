@@ -1,0 +1,49 @@
+{
+  "index_patterns": ["firewall-logs-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "firewall_host": { "type": "keyword" },
+        "firewall_system": { "type": "keyword" },
+        "action": { "type": "keyword" },
+        "action_normalized": { "type": "keyword" },
+        "state": { "type": "keyword" },
+        "tcp_flag_list": { "type": "keyword" },
+        "privileged_port_block": { "type": "boolean" },
+        "suspicious": { "type": "boolean" },
+        "src_ip": { "type": "ip" },
+        "dest_ip": { "type": "ip" },
+        "dest_port": { "type": "integer" },
+        "dest_service": { "type": "keyword" },
+        "packet_len": { "type": "integer" },
+        "ttl": { "type": "integer" },
+        "mac": { "type": "keyword" },
+        "src_geoip": {
+          "properties": {
+            "ip": { "type": "ip" },
+            "city_name": { "type": "keyword" },
+            "region_name": { "type": "keyword" },
+            "country_name": { "type": "keyword" },
+            "location": { "type": "geo_point" }
+          }
+        },
+        "dest_geoip": {
+          "properties": {
+            "ip": { "type": "ip" },
+            "city_name": { "type": "keyword" },
+            "region_name": { "type": "keyword" },
+            "country_name": { "type": "keyword" },
+            "location": { "type": "geo_point" }
+          }
+        },
+        "log_source": { "type": "keyword" },
+        "event_type": { "type": "keyword" }
+      }
+    }
+  }
+}
